@@ -1,6 +1,6 @@
 schema: osera-patch-evidence/0.1.0
 producer: moderne
-release: 2.8.0.1-backpatch-00002
+release: 2.8.0.1-backpatch-00003
 baseline: v2.8.0+backpatch.baseline
 fixes:
   - cve: CVE-2024-29131
@@ -18,12 +18,20 @@ fixes:
     basis: adapted
     artifacts:
       - org.apache.commons:commons-configuration2
-    note: New in this release; ported onto 2.8.0; fixed at 2.8.0.1-backpatch-00002 (backpatch-commons-configuration@7d2f217..62bb2a2).
+    note: Carried from 2.8.0.1-backpatch-00002; ported onto 2.8.0; fixed at 2.8.0.1-backpatch-00002 (backpatch-commons-configuration@7d2f217..62bb2a2).
+  - cve: CVE-2026-45205
+    upstream_fix_url: https://github.com/apache/commons-configuration/commit/b51f6bf26e774f3416fdf782a5e1edf33f32ba82
+    advisory_url: https://nvd.nist.gov/vuln/detail/CVE-2026-45205
+    patch_commit_url: https://github.com/moderne-backpatch-alliance/backpatch-commons-configuration/commit/5a9060a
+    basis: adapted
+    artifacts:
+      - org.apache.commons:commons-configuration2
+    note: New in this release; ported onto 2.8.0; fixed at 2.8.0.1-backpatch-00003 (backpatch-commons-configuration@5a9060a).
 tests:
-  commit: 62bb2a2965db281d9931871ea3d9a4e84a232d87
+  commit: 5a9060a4da5e754aff5ecb18ff99d21ca89d715d
   command: mvn -B -T1 -Drat.skip=true -Dmaven.test.failure.ignore=true clean test
   runtime: openjdk version 1.8.0_382, Apache Maven 3.9.16
-  report: commons-configuration2-2.8.0.1-backpatch-00002-tests.zip
-  report_sha256: a64459db8df9152f338af496aaad86ff41b3c48e43374e27c0569dbade79c0f9
+  report: commons-configuration2-2.8.0.1-backpatch-00003-tests.zip
+  report_sha256: f3e455d258e408b62af17b58facc5c5c070c64a659c1cae7dc2082549b82a040
   result: pass
-  note: 2870 tests at the patch commit, 1 of them skipped by the suite, 0 failed, 0 errors. 5 of 174 of CVE-2024-29133's tests fail without the fix and pass with it (TestPropertiesConfiguration#testCompress840ArrayListCycle, TestPropertiesConfiguration#testCompress840BeanContextServicesSupport, TestPropertiesConfiguration#testCompress840BeanContextSupport, ...).
+  note: 2872 tests at the patch commit, 1 of them skipped by the suite, 0 failed, 0 errors. 1 of 14 of CVE-2026-45205's tests fail without the fix and pass with it (TestYAMLConfiguration#testCycle).
